@@ -1,0 +1,170 @@
+.app-container {
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+    z-index: 9999;
+    transition: width 0.1s ease-out;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    transition: all var(--transition-normal);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+}
+
+.back-to-top:active {
+    transform: translateY(-2px);
+}
+
+.admin-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.btn-pdf,
+.btn-edit-profile {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    color: white;
+    border: none;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btn-edit-profile {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.btn-pdf:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+    background: linear-gradient(135deg, #9d6fff, #4a90ff);
+}
+
+.btn-edit-profile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+    background: linear-gradient(135deg, #34d399, #10b981);
+}
+
+.btn-pdf:active,
+.btn-edit-profile:active {
+    transform: translateY(0);
+}
+
+/* Mobile: FAB Style */
+@media (max-width: 768px) {
+    .admin-panel {
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        flex-direction: column-reverse;
+        align-items: flex-end;
+    }
+
+    .btn-pdf,
+    .btn-edit-profile {
+        min-width: 56px;
+        min-height: 56px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+    }
+
+    /* Hide text, show only emoji on mobile */
+    .btn-pdf::before {
+        content: '📄';
+    }
+
+    .btn-edit-profile::before {
+        content: '✏️';
+    }
+
+    .btn-pdf,
+    .btn-edit-profile {
+        font-size: 0;
+    }
+
+    .btn-pdf::before,
+    .btn-edit-profile::before {
+        font-size: 1.5rem;
+    }
+
+    .back-to-top {
+        bottom: 150px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

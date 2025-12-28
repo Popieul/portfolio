@@ -1,0 +1,21 @@
+<section class="about-section section" id="about">
+    <div class="container">
+        <h2 class="section-title">À Propos</h2>
+
+        <div class="about-content">
+            <div class="about-text glass-card">
+                <p class="bio-text">{{ bio() }}</p>
+            </div>
+
+            <div class="highlights-grid">
+                @for (highlight of highlights(); track highlight.title) {
+                <div class="highlight-card glass-card">
+                    <div class="highlight-icon">{{ highlight.icon }}</div>
+                    <h3 class="highlight-title">{{ highlight.title }}</h3>
+                    <p class="highlight-description">{{ highlight.description }}</p>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

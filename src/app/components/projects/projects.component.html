@@ -1,0 +1,30 @@
+<section class="projects-section section" id="projects">
+    <div class="container">
+        <h2 class="section-title">Projets</h2>
+
+        <div class="projects-grid">
+            @for (project of projects(); track project.title) {
+            <div class="project-card glass-card">
+                <div class="project-image">
+                    <span class="project-emoji">{{ project.image }}</span>
+                </div>
+
+                <div class="project-content">
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-description">{{ project.description }}</p>
+
+                    <div class="project-technologies">
+                        @for (tech of project.technologies; track tech) {
+                        <span class="tech-badge">{{ tech }}</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+        <div class="projects-note">
+            <p>※ <em>Ces projets sont des exemples. Personnalisez-les avec vos propres réalisations !</em></p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,36 @@
+<section class="contact-section section" id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact</h2>
+
+        <div class="contact-content">
+            <div class="contact-intro glass-card">
+                <h3>Travaillons Ensemble !</h3>
+                <p>
+                    Je suis actuellement <strong>disponible</strong> pour de nouvelles opportunités.
+                    N'hésitez pas à me contacter pour discuter de vos projets ou d'une collaboration.
+                </p>
+            </div>
+
+            <div class="contact-methods">
+                @for (method of contactMethods(); track method.label) {
+                <a [href]="method.link" class="contact-card glass-card" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-icon">{{ method.icon }}</div>
+                    <div class="contact-info">
+                        <h4 class="contact-label">{{ method.label }}</h4>
+                        <p class="contact-value">{{ method.value }}</p>
+                    </div>
+                </a>
+                }
+            </div>
+
+            <div class="contact-footer">
+                <p class="footer-text">
+                    Développé avec ◆ en Angular 19 • TypeScript • Signals
+                </p>
+                <p class="footer-copyright">
+                    © {{ currentYear() }} - Portfolio Professionnel
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

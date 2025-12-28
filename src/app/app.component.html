@@ -1,0 +1,35 @@
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress-bar" [style.width.%]="scrollProgress()"></div>
+
+<main class="app-container">
+    <!-- Admin Panel (visible only in admin mode) -->
+    @if (isAdmin()) {
+    <div class="admin-panel">
+        <button class="btn-pdf" (click)="generatePDF()" title="Générer CV PDF">
+            📄 Générer CV PDF
+        </button>
+        <button class="btn-edit-profile" (click)="openProfileEditor()" title="Éditer le profil CV">
+            ✏️ Éditer Profil
+        </button>
+    </div>
+    }
+
+    <!-- Profile Editor Modal -->
+    @if (showProfileEditor()) {
+    <app-cv-profile-editor (close)="closeProfileEditor()" />
+    }
+
+    <!-- Back to Top Button -->
+    @if (showBackToTop()) {
+    <button class="back-to-top" (click)="scrollToTop()" title="Retour en haut">
+        ⬆️
+    </button>
+    }
+
+    <app-hero />
+    <app-about />
+    <app-skills />
+    <app-experience-list />
+    <app-projects />
+    <app-contact />
+</main>

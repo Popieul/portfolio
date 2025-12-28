@@ -1,0 +1,65 @@
+<section class="hero-section section" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text fade-in-up">
+        <p class="hero-greeting">▸ Bonjour, je suis</p>
+        <h1 class="hero-name">{{ name() }}</h1>
+        <h2 class="hero-title" (click)="onTitleTap()" style="cursor: pointer; user-select: none;">{{ title() }}</h2>
+        <p class="hero-subtitle">{{ subtitle() }}</p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" (click)="scrollToSection('contact')">
+            Me Contacter
+          </button>
+          <button class="btn btn-outline" (click)="scrollToSection('projects')">
+            Voir mes Projets
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-in">
+        @if (profilePhoto().photoUrl) {
+        <div class="profile-photo-container">
+          <img [src]="profilePhoto().photoUrl" alt="Photo de profil" class="profile-photo">
+        </div>
+        } @else {
+        <div class="floating-card glass-card">
+          <div class="code-snippet">
+            <div class="code-line">
+              <span class="code-keyword">const</span>
+              <span class="code-variable"> developer</span>
+              <span class="code-operator"> = </span>
+              <span class="code-bracket">&#123;</span>
+            </div>
+            <div class="code-line code-indent">
+              <span class="code-property">name:</span>
+              <span class="code-string">'{{ name() }}'</span>,
+            </div>
+            <div class="code-line code-indent">
+              <span class="code-property">skills:</span>
+              <span class="code-bracket">[</span>
+              <span class="code-string">'Java'</span>,
+              <span class="code-string">'Spring Boot'</span>,
+              <span class="code-string">'Angular'</span>,
+              <span class="code-string">'TypeScript'</span>
+              <span class="code-bracket">]</span>,
+            </div>
+            <div class="code-line code-indent">
+              <span class="code-property">passion:</span>
+              <span class="code-string">'Code Qualité'</span>
+            </div>
+            <div class="code-line">
+              <span class="code-bracket">&#125;;</span>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="mouse"></div>
+      <p>Scroll</p>
+    </div>
+  </div>
+</section>

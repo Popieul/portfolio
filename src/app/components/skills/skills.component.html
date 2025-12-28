@@ -1,0 +1,67 @@
+<section class="skills-section section" id="skills">
+    <div class="container">
+        <h2 class="section-title">Compétences</h2>
+
+        <div class="skills-categories">
+            <div class="skill-category glass-card">
+                <h3 class="category-title">
+                    <span class="category-icon">▣</span>
+                    Frontend
+                </h3>
+                <div class="skills-list">
+                    @for (skill of frontendSkills(); track skill.name) {
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">{{ skill.name }}</span>
+                            <span class="skill-level">{{ skill.level }}</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div class="skill-category glass-card">
+                <h3 class="category-title">
+                    <span class="category-icon">◈</span>
+                    Backend
+                </h3>
+                <div class="skills-list">
+                    @for (skill of backendSkills(); track skill.name) {
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">{{ skill.name }}</span>
+                            <span class="skill-level">{{ skill.level }}</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div class="skill-category glass-card">
+                <h3 class="category-title">
+                    <span class="category-icon">⬡</span>
+                    Outils & DevOps
+                </h3>
+                <div class="skills-list">
+                    @for (skill of toolsSkills(); track skill.name) {
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">{{ skill.name }}</span>
+                            <span class="skill-level">{{ skill.level }}</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

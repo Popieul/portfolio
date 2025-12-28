@@ -1,0 +1,155 @@
+<div class="modal-overlay" (click)="onCancel()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h2>✏️ Éditer le Profil CV</h2>
+            <button class="btn-close" (click)="onCancel()">✕</button>
+        </div>
+
+        <form class="profile-form" (ngSubmit)="onSubmit()">
+            <!-- Informations personnelles -->
+            <div class="form-section">
+                <h3>Informations Personnelles</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Prénom *</label>
+                        <input type="text" [(ngModel)]="editedProfile().firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom *</label>
+                        <input type="text" [(ngModel)]="editedProfile().lastName" name="lastName" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Titre Professionnel *</label>
+                        <input type="text" [(ngModel)]="editedProfile().title" name="title" required
+                            placeholder="Ex: Développeur Full-Stack">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo de profil -->
+            <div class="form-section">
+                <h3>📸 Photo de Profil</h3>
+                <div class="photo-upload">
+                    @if (photoPreview()) {
+                    <div class="photo-preview">
+                        <img [src]="photoPreview()" alt="Photo de profil">
+                        <button type="button" class="btn-remove-photo" (click)="removePhoto()"
+                            title="Supprimer la photo">
+                            ✕
+                        </button>
+                    </div>
+                    } @else {
+                    <div class="photo-placeholder">
+                        <span class="photo-icon">👤</span>
+                        <p>Aucune photo</p>
+                    </div>
+                    }
+                    <input type="file" #photoInput accept="image/*" (change)="onPhotoSelected($event)"
+                        style="display: none">
+                    <button type="button" class="btn btn-secondary" (click)="photoInput.click()">
+                        📷 Choisir une photo
+                    </button>
+                    <p class="photo-hint">Format: JPG, PNG (max 2MB)</p>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="form-section">
+                <h3>Contact</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" [(ngModel)]="editedProfile().email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" [(ngModel)]="editedProfile().phone" name="phone"
+                            placeholder="Ex: 06 12 34 56 78">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Adresse</label>
+                        <input type="text" [(ngModel)]="editedProfile().address" name="address"
+                            placeholder="Numéro et rue">
+                    </div>
+                    <div class="form-group">
+                        <label>Code Postal</label>
+                        <input type="text" [(ngModel)]="editedProfile().postalCode" name="postalCode"
+                            placeholder="Ex: 75001">
+                    </div>
+                    <div class="form-group">
+                        <label>Ville</label>
+                        <input type="text" [(ngModel)]="editedProfile().city" name="city" placeholder="Ex: Paris">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations complémentaires -->
+            <div class="form-section">
+                <h3>Informations Complémentaires</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Date de Naissance</label>
+                        <input type="date" [(ngModel)]="editedProfile().birthDate" name="birthDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Nationalité</label>
+                        <input type="text" [(ngModel)]="editedProfile().nationality" name="nationality"
+                            placeholder="Ex: Française">
+                    </div>
+                    <div class="form-group">
+                        <label>Permis de Conduire</label>
+                        <input type="text" [(ngModel)]="editedProfile().drivingLicense" name="drivingLicense"
+                            placeholder="Ex: Permis B + Véhiculé(e)">
+                    </div>
+                    <div class="form-group">
+                        <label>Situation Familiale</label>
+                        <input type="text" [(ngModel)]="editedProfile().maritalStatus" name="maritalStatus"
+                            placeholder="Ex: Célibataire">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liens professionnels -->
+            <div class="form-section">
+                <h3>Liens Professionnels</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>LinkedIn</label>
+                        <input type="text" [(ngModel)]="editedProfile().linkedIn" name="linkedIn"
+                            placeholder="Ex: linkedin.com/in/username">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub</label>
+                        <input type="text" [(ngModel)]="editedProfile().github" name="github"
+                            placeholder="Ex: github.com/username">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Portfolio</label>
+                        <input type="text" [(ngModel)]="editedProfile().portfolio" name="portfolio"
+                            placeholder="Ex: www.mon-portfolio.com">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résumé professionnel -->
+            <div class="form-section">
+                <h3>Résumé Professionnel</h3>
+                <div class="form-group">
+                    <label>Objectif / Présentation</label>
+                    <textarea [(ngModel)]="editedProfile().summary" name="summary" rows="4"
+                        placeholder="Décrivez brièvement votre profil et vos objectifs professionnels..."></textarea>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" (click)="onCancel()">
+                    Annuler
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    💾 Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
