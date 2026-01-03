@@ -1,13 +1,9 @@
-import { Component, signal, computed, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-type SkillLevel = 'Initié' | 'Intermédiaire' | 'Confirmé' | 'Confirmé +' | 'Avancé';
-
-interface Skill {
-    name: string;
-    category: 'frontend' | 'backend' | 'tools';
-    level: SkillLevel;
-}
+import { FormsModule } from '@angular/forms';
+import { SkillsService } from '../../services/skills.service';
+import { AdminModeService } from '../../services/admin-mode.service';
+import { SkillLevel, SkillCategory, Skill } from '../../models/skill.model';
 
 // Mapping automatique niveau -> pourcentage
 const LEVEL_PROGRESS: Record<SkillLevel, number> = {
@@ -21,50 +17,93 @@ const LEVEL_PROGRESS: Record<SkillLevel, number> = {
 @Component({
     selector: 'app-skills',
     standalone: true,
-    imports: [CommonModule],
+    imports: [CommonModule, FormsModule],
     templateUrl: './skills.component.html',
     styleUrl: './skills.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SkillsComponent {
-    readonly skills = signal<Skill[]>([
-        // Frontend
-        { name: 'Angular', level: 'Intermédiaire', category: 'frontend' },
-        { name: 'TypeScript', level: 'Intermédiaire', category: 'frontend' },
-        { name: 'HTML/CSS', level: 'Avancé', category: 'frontend' },
-        { name: 'RxJS', level: 'Intermédiaire', category: 'frontend' },
+    private readonly skillsService = inject(SkillsService);
+    readonly adminModeService = inject(AdminModeService);
 
-        // Backend
-        { name: 'Java', level: 'Avancé', category: 'backend' },
-        { name: 'Spring Boot', level: 'Avancé', category: 'backend' },
-        { name: 'PostgreSQL', level: 'Avancé', category: 'backend' },
-        { name: 'Oracle', level: 'Avancé', category: 'backend' },
-        { name: 'REST API', level: 'Avancé', category: 'backend' },
-        { name: 'SOAP API', level: 'Avancé', category: 'backend' },
+    // Signals from service
+    readonly frontendSkills = this.skillsService.frontendSkills;
+    readonly backendSkills = this.skillsService.backendSkills;
+    readonly toolsSkills = this.skillsService.toolsSkills;
 
-        // Outils & DevOps
-        { name: 'Git', level: 'Avancé', category: 'tools' },
-        { name: 'Docker', level: 'Confirmé', category: 'tools' },
-        { name: 'CI/CD', level: 'Confirmé +', category: 'tools' },
-        { name: 'Jenkins', level: 'Confirmé +', category: 'tools' },
-        { name: 'Maven', level: 'Confirmé', category: 'tools' }
-    ]);
+    // Form state
+    readonly isEditing = signal(false);
+    readonly validationError = signal<string | null>(null);
 
-    // Computed signals pour filtrer par catégorie
-    readonly frontendSkills = computed(() =>
-        this.skills().filter(skill => skill.category === 'frontend')
-    );
+    // Empty skill for the form
+    readonly currentSkill = signal<Omit<Skill, 'id'>>({
+        name: '',
+        category: 'frontend',
+        level: 'Initié'
+    });
 
-    readonly backendSkills = computed(() =>
-        this.skills().filter(skill => skill.category === 'backend')
-    );
+    // If editing an existing skill
+    readonly editingId = signal<string | null>(null);
 
-    readonly toolsSkills = computed(() =>
-        this.skills().filter(skill => skill.category === 'tools')
-    );
+    // Dropdown options
+    readonly categories: SkillCategory[] = ['frontend', 'backend', 'tools'];
+    readonly levels: SkillLevel[] = ['Initié', 'Intermédiaire', 'Confirmé', 'Confirmé +', 'Avancé'];
 
     // Méthode pour obtenir le pourcentage depuis le niveau
     getProgress(level: SkillLevel): number {
         return LEVEL_PROGRESS[level];
+    }
+
+    // CRUD Actions
+    startAdd(): void {
+        this.resetForm();
+        this.isEditing.set(true);
+    }
+
+    startEdit(skill: Skill): void {
+        this.currentSkill.set({
+            name: skill.name,
+            category: skill.category,
+            level: skill.level
+        });
+        this.editingId.set(skill.id);
+        this.isEditing.set(true);
+    }
+
+    cancelEdit(): void {
+        this.isEditing.set(false);
+        this.resetForm();
+    }
+
+    saveSkill(): void {
+        const skill = this.currentSkill();
+        if (!skill.name.trim()) {
+            this.validationError.set('Le nom est requis');
+            return;
+        }
+
+        if (this.editingId()) {
+            this.skillsService.updateSkill(this.editingId()!, skill);
+        } else {
+            this.skillsService.addSkill(skill);
+        }
+
+        this.cancelEdit();
+    }
+
+    deleteSkill(id: string): void {
+        if (confirm('Êtes-vous sûr de vouloir supprimer cette compétence ?')) {
+            this.skillsService.deleteSkill(id);
+        }
+    }
+
+    private resetForm(): void {
+        this.currentSkill.set({
+            name: '',
+            category: 'frontend',
+            level: 'Initié'
+        });
+        this.editingId.set(null);
+        this.validationError.set(null);
     }
 }

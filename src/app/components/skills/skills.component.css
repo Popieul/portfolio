@@ -1,159 +1,223 @@
 .skills-section {
-    background: rgba(0, 0, 0, 0.1);
+    padding-bottom: 4rem;
 }
 
 .skills-categories {
     display: flex;
-    gap: var(--spacing-lg);
-    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
 }
 
 .skill-category {
-    flex: 1;
-    padding: var(--spacing-lg);
-    min-width: 0;
-    min-height: 400px;
-    display: flex;
-    flex-direction: column;
+    flex: 1 1 300px;
+    padding: 2rem;
+    min-width: 300px;
+    /* Prevent crushing on small screens */
+    max-width: 400px;
+    /* Prevent overly wide cards */
 }
 
 .category-title {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    font-size: 1.5rem;
-    color: var(--color-primary-light);
-    margin-bottom: var(--spacing-lg);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    color: var(--color-primary);
+    font-size: 1.25rem;
 }
 
 .category-icon {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
 }
 
 .skills-list {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
+    gap: 1.5rem;
+}
+
+.skill-item-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 .skill-item {
-    animation: fadeInUp 0.6s ease-out;
+    flex: 1;
 }
 
 .skill-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--spacing-xs);
-}
-
-.skill-name {
-    font-weight: 600;
-    color: var(--color-text-primary);
-    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
 }
 
 .skill-level {
-    font-size: 0.875rem;
-    color: var(--color-primary-light);
-    font-weight: 700;
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
 }
 
 .skill-bar {
-    height: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: var(--radius-full);
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
     overflow: hidden;
-    position: relative;
 }
 
 .skill-progress {
     height: 100%;
     background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-    border-radius: var(--radius-full);
-    transition: width 1s ease-out;
-    position: relative;
+    border-radius: 3px;
+    transition: width 1s ease-in-out;
 }
 
-.skill-progress::after {
-    content: '';
+/* Admin Actions */
+.section-header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.add-btn {
     position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.admin-actions:hover {
+    opacity: 1;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0.2rem;
+    transition: transform 0.2s;
+}
+
+.btn-icon.edit {
+    color: var(--color-text-secondary);
+}
+
+.btn-icon.edit:hover {
+    color: var(--color-primary);
+}
+
+.btn-icon.delete {
+    color: #ef4444;
+}
+
+.btn-icon.delete:hover {
+    color: #dc2626;
+}
+
+.btn-icon:hover {
+    transform: scale(1.2);
+}
+
+/* Edit Overlay */
+.edit-overlay {
+    position: fixed;
     top: 0;
     left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(90deg,
-            transparent,
-            rgba(255, 255, 255, 0.3),
-            transparent);
-    animation: shimmer 2s infinite;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
 }
 
-@keyframes shimmer {
-    0% {
-        background-position: -100% 0;
-    }
-
-    100% {
-        background-position: 200% 0;
-    }
+.edit-card {
+    background: var(--color-bg-card);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Tablet */
-@media (max-width: 768px) {
-    .skills-categories {
-        flex-direction: column;
-        gap: var(--spacing-md);
-        align-items: stretch;
-    }
-
-    .skill-category {
-        width: 100%;
-        min-height: 350px;
-        flex: none;
-    }
-
-    .category-title {
-        font-size: 1.25rem;
-    }
+.edit-card h3 {
+    margin-bottom: 2rem;
+    color: var(--color-primary);
+    text-align: center;
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-    .skills-section {
-        padding: 2rem 0;
-    }
+.form-group {
+    margin-bottom: 1.5rem;
+}
 
-    .skills-categories {
-        gap: var(--spacing-md);
-    }
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
 
-    .skill-category {
-        width: 100%;
-        padding: var(--spacing-md);
-        min-height: 320px;
-        height: auto;
-        flex: none;
-    }
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    color: var(--color-text-primary);
+    font-family: inherit;
+    transition: all 0.3s;
+}
 
-    .category-title {
-        font-size: 1.125rem;
-        margin-bottom: var(--spacing-md);
-    }
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
 
-    .skills-list {
-        gap: var(--spacing-md);
-    }
+.form-group select option {
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+}
 
-    .skill-item {
-        margin-bottom: 0;
-    }
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
 
-    .skill-name {
-        font-size: 0.875rem;
-    }
+.form-actions button {
+    flex: 1;
+}
 
-    .skill-level {
-        font-size: 0.8rem;
-    }
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.error-message {
+    color: #ef4444;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    text-align: center;
 }

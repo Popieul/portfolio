@@ -1,63 +1,142 @@
 <section class="skills-section section" id="skills">
     <div class="container">
-        <h2 class="section-title">Compétences</h2>
+        <div class="section-header">
+            <h2 class="section-title">Compétences</h2>
+            @if (adminModeService.isAdmin()) {
+            <button class="btn btn-primary add-btn" (click)="startAdd()">
+                <span>+</span> Ajouter
+            </button>
+            }
+        </div>
+
+        <!-- Formulaire d'édition (Overlay) -->
+        @if (isEditing()) {
+        <div class="edit-overlay">
+            <div class="edit-card glass-card">
+                <h3>{{ editingId() ? 'Modifier' : 'Ajouter' }} une compétence</h3>
+
+                <form (ngSubmit)="saveSkill()">
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" [(ngModel)]="currentSkill().name" name="name" required placeholder="Ex: Angular">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Catégorie</label>
+                        <select [(ngModel)]="currentSkill().category" name="category">
+                            @for (cat of categories; track cat) {
+                            <option [value]="cat">{{ cat | titlecase }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Niveau</label>
+                        <select [(ngModel)]="currentSkill().level" name="level">
+                            @for (level of levels; track level) {
+                            <option [value]="level">{{ level }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    @if (validationError()) {
+                    <div class="error-message">
+                        {{ validationError() }}
+                    </div>
+                    }
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        }
 
         <div class="skills-categories">
+            <!-- Frontend -->
             <div class="skill-category glass-card">
                 <h3 class="category-title">
                     <span class="category-icon">▣</span>
                     Frontend
                 </h3>
                 <div class="skills-list">
-                    @for (skill of frontendSkills(); track skill.name) {
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">{{ skill.name }}</span>
-                            <span class="skill-level">{{ skill.level }}</span>
+                    @for (skill of frontendSkills(); track skill.id) {
+                    <div class="skill-item-container">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">{{ skill.name }}</span>
+                                <span class="skill-level">{{ skill.level }}</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                            </div>
                         </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                        @if (adminModeService.isAdmin()) {
+                        <div class="admin-actions">
+                            <button class="btn-icon edit" (click)="startEdit(skill)" title="Modifier">✎</button>
+                            <button class="btn-icon delete" (click)="deleteSkill(skill.id)" title="Supprimer">🗑</button>
                         </div>
+                        }
                     </div>
                     }
                 </div>
             </div>
 
+            <!-- Backend -->
             <div class="skill-category glass-card">
                 <h3 class="category-title">
                     <span class="category-icon">◈</span>
                     Backend
                 </h3>
                 <div class="skills-list">
-                    @for (skill of backendSkills(); track skill.name) {
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">{{ skill.name }}</span>
-                            <span class="skill-level">{{ skill.level }}</span>
+                    @for (skill of backendSkills(); track skill.id) {
+                    <div class="skill-item-container">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">{{ skill.name }}</span>
+                                <span class="skill-level">{{ skill.level }}</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                            </div>
                         </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                        @if (adminModeService.isAdmin()) {
+                        <div class="admin-actions">
+                            <button class="btn-icon edit" (click)="startEdit(skill)" title="Modifier">✎</button>
+                            <button class="btn-icon delete" (click)="deleteSkill(skill.id)" title="Supprimer">🗑</button>
                         </div>
+                        }
                     </div>
                     }
                 </div>
             </div>
 
+            <!-- Outils -->
             <div class="skill-category glass-card">
                 <h3 class="category-title">
                     <span class="category-icon">⬡</span>
                     Outils & DevOps
                 </h3>
                 <div class="skills-list">
-                    @for (skill of toolsSkills(); track skill.name) {
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">{{ skill.name }}</span>
-                            <span class="skill-level">{{ skill.level }}</span>
+                    @for (skill of toolsSkills(); track skill.id) {
+                    <div class="skill-item-container">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">{{ skill.name }}</span>
+                                <span class="skill-level">{{ skill.level }}</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                            </div>
                         </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" [style.width.%]="getProgress(skill.level)"></div>
+                        @if (adminModeService.isAdmin()) {
+                        <div class="admin-actions">
+                            <button class="btn-icon edit" (click)="startEdit(skill)" title="Modifier">✎</button>
+                            <button class="btn-icon delete" (click)="deleteSkill(skill.id)" title="Supprimer">🗑</button>
                         </div>
+                        }
                     </div>
                     }
                 </div>
